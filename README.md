@@ -1,109 +1,88 @@
-# Smarter Technology -- Core Engineering Technical Screen
+# Smarter Technology - Core Engineering Technical Screen
 
 ## Overview
 
-This project implements the `sort(width, height, length, mass)` function
-to classify packages into the correct dispatch stack within an automated
-robotic system.
+This project implements:
 
-The implementation strictly follows the rules provided in the technical
-screen instructions and focuses on clarity, correctness, and
-maintainability.
+    sort(width, height, length, mass)
 
-------------------------------------------------------------------------
+The function classifies a package into one of three dispatch stacks:
+STANDARD, SPECIAL, or REJECTED.
 
-## Classification Rules
+Dimensions are provided in centimeters and mass in kilograms.
+
+---
+
+## Rules
 
 A package is considered:
 
-### Bulky
+Bulky if:
+- volume >= 1_000_000 cm^3
+- OR any dimension >= 150 cm
 
--   Volume (width × height × length) ≥ 1,000,000 cm³\
--   OR any single dimension ≥ 150 cm
+Heavy if:
+- mass >= 20 kg
 
-### Heavy
+Dispatch logic:
+- REJECTED -> bulky AND heavy
+- SPECIAL -> bulky OR heavy
+- STANDARD -> neither bulky nor heavy
 
--   Mass ≥ 20 kg
+---
 
-### Dispatch Logic
+## Implementation Notes
 
--   **REJECTED** -> Both bulky and heavy\
--   **SPECIAL** -> Either bulky or heavy\
--   **STANDARD** -> Neither bulky nor heavy
+- Volume is computed as width * height * length.
+- Boolean flags (`is_bulky`, `is_heavy`) are used for clarity.
+- The REJECTED case is evaluated first to avoid logical overlap.
+- Negative inputs raise a ValueError.
+- Time complexity: O(1).
 
-------------------------------------------------------------------------
+The implementation intentionally keeps the logic explicit and avoids unnecessary abstractions.
 
-## Approach
-
-The solution:
-
--   Computes volume directly from input dimensions\
--   Uses explicit boolean flags (`is_bulky`, `is_heavy`) for clarity\
--   Prioritizes the `REJECTED` condition to avoid logical overlap\
--   Includes input validation for negative values\
--   Maintains constant time complexity: **O(1)**
-
-The implementation intentionally avoids unnecessary abstractions to keep
-the logic straightforward and maintainable.
-
-------------------------------------------------------------------------
+---
 
 ## Project Structure
 
-    smarter-tech-assessment/
-    |--- sort.py
-    |--- test_sort.py
-    |--- requirements.txt
-    |--- README.md
+smarter-tech/
+- sort.py
+- test_sort.py
+- requirements.txt
+- README.md
 
-------------------------------------------------------------------------
+---
 
-## Setup & Execution
+## Running the Tests
 
-### 1. Create and activate a virtual environment
+Create and activate a virtual environment.
 
-**Windows**
-
+Windows:
     python -m venv .venv
     .venv\Scripts\activate
 
-**macOS / Linux**
-
+macOS / Linux:
     python3 -m venv .venv
     source .venv/bin/activate
 
-### 2. Install dependencies
-
+Install dependencies:
     pip install -r requirements.txt
 
-### 3. Run tests
-
+Run tests:
     pytest
 
-All tests should pass successfully.
+All tests should pass.
 
-------------------------------------------------------------------------
+---
 
 ## Test Coverage
 
-The test suite validates:
+The test suite includes:
 
--   Standard package classification\
--   Bulky classification by volume\
--   Bulky classification by dimension\
--   Heavy classification\
--   Rejected classification (bulky + heavy)\
--   Boundary conditions (exact threshold values)\
--   Negative input handling
-
-------------------------------------------------------------------------
-
-## Design Considerations
-
--   Clear logical structure over clever abstractions\
--   Explicit condition handling for maintainability\
--   Edge-case awareness\
--   Deterministic behavior with no side effects
-
-This implementation reflects production-level expectations for core
-system logic: simple, reliable, and easy to reason about.
+- Standard classification
+- Bulky by volume
+- Bulky by dimension
+- Heavy classification
+- Rejected classification
+- Boundary cases
+- Negative input validation
